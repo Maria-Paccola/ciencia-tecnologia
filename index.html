@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ciência & Tecnologia na América — 8º Ano</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0e1a;--card:#141929;--card2:#1c2340;--border:#2a3356;
+  --text:#e8eaf6;--text2:#8892b0;--accent:#64ffda;--blue:#4fc3f7;
+  --yellow:#ffd54f;--red:#ff5252;--green:#69f0ae;--purple:#ce93d8;
+  --orange:#ffb74d;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.hidden{display:none!important}
+button{cursor:pointer;font-family:'Nunito',sans-serif}
+
+/* ── STARFIELD ── */
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.9;transform:scale(1.4)}}
+
+/* ── SECTIONS ── */
+section{display:none;position:relative;z-index:1;min-height:100vh}
+section.active{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+
+/* ── INTRO ── */
+.intro-logo{font-size:4rem;margin-bottom:1rem;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.intro-title{font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;text-align:center;line-height:1.15;margin-bottom:.5rem;
+  background:linear-gradient(135deg,#64ffda,#4fc3f7,#ce93d8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.intro-sub{color:var(--text2);text-align:center;margin-bottom:2rem;font-size:1.05rem;max-width:500px}
+.phase-cards{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.phase-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;
+  text-align:center;min-width:140px;transition:transform .2s,border-color .2s}
+.phase-card:hover{transform:translateY(-4px)}
+.phase-card .ph-icon{font-size:2rem;margin-bottom:.5rem}
+.phase-card .ph-name{font-weight:800;font-size:.95rem}
+.phase-card .ph-xp{font-size:.8rem;color:var(--text2);margin-top:2px}
+.phase-card.easy{border-color:var(--green)} .phase-card.mid{border-color:var(--yellow)} .phase-card.hard{border-color:var(--red)}
+.btn-start{background:linear-gradient(135deg,#64ffda,#4fc3f7);color:#0a0e1a;border:none;border-radius:12px;
+  padding:14px 40px;font-size:1.1rem;font-weight:800;transition:transform .2s,box-shadow .2s}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(100,255,218,.35)}
+.score-bar{display:flex;gap:1.5rem;margin-bottom:1.5rem;flex-wrap:wrap;justify-content:center}
+.score-pill{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 14px;
+  font-family:'Space Mono',monospace;font-size:13px;display:flex;align-items:center;gap:6px}
+.score-pill span{color:var(--accent);font-weight:700;font-size:15px}
+
+/* ── MAP SCREEN ── */
+#s-map{padding:1rem}
+.map-header{text-align:center;margin-bottom:1rem}
+.map-header h2{font-size:1.5rem;font-weight:900;margin-bottom:.25rem}
+.map-header p{color:var(--text2);font-size:.9rem}
+.map-wrap{position:relative;max-width:700px;width:100%;margin:0 auto}
+#america-map{width:100%;height:auto;filter:drop-shadow(0 4px 24px rgba(100,255,218,.15))}
+.map-pin{position:absolute;transform:translate(-50%,-100%);cursor:pointer;transition:transform .2s}
+.map-pin:hover{transform:translate(-50%,-100%) scale(1.2)}
+.pin-dot{width:22px;height:22px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.pin-label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);
+  background:rgba(10,14,26,.85);color:#fff;font-size:10px;font-weight:700;
+  white-space:nowrap;padding:2px 6px;border-radius:4px;pointer-events:none}
+.pin-done .pin-dot{background:#69f0ae!important;border-color:#69f0ae}
+.map-legend{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.75rem;font-size:.8rem;color:var(--text2)}
+.leg-item{display:flex;align-items:center;gap:5px}
+.leg-dot{width:12px;height:12px;border-radius:50%}
+
+/* ── PHASE HEADER ── */
+.phase-hdr{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;max-width:700px;width:100%}
+.back-btn{background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:8px;
+  padding:8px 14px;font-size:.85rem;font-weight:700;transition:border-color .2s}
+.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.phase-title-bar{flex:1}
+.phase-title-bar h3{font-size:1.1rem;font-weight:900}
+.phase-title-bar p{font-size:.8rem;color:var(--text2)}
+.phase-prog{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:12px}
+.prog-track{width:100px;height:6px;background:var(--card2);border-radius:3px;overflow:hidden}
+.prog-done{height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+
+/* ── QUESTION CARD ── */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:1.5rem;max-width:700px;width:100%;margin-bottom:1rem}
+.q-img-wrap{width:100%;border-radius:10px;overflow:hidden;margin-bottom:1rem;max-height:220px;display:flex;align-items:center;justify-content:center;background:#111}
+.q-img-wrap img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+.q-img-credit{font-size:.7rem;color:var(--text2);text-align:right;margin-top:3px}
+.q-level{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-family:'Space Mono',monospace;
+  padding:3px 10px;border-radius:20px;margin-bottom:.75rem;font-weight:700}
+.q-level.easy{background:rgba(105,240,174,.12);color:var(--green);border:1px solid rgba(105,240,174,.3)}
+.q-level.mid{background:rgba(255,213,79,.12);color:var(--yellow);border:1px solid rgba(255,213,79,.3)}
+.q-level.hard{background:rgba(255,82,82,.12);color:var(--red);border:1px solid rgba(255,82,82,.3)}
+.q-number{font-size:.8rem;color:var(--text2);margin-bottom:.5rem;font-family:'Space Mono',monospace}
+.q-text{font-size:1.05rem;font-weight:700;line-height:1.5;margin-bottom:1.25rem}
+.q-options{display:flex;flex-direction:column;gap:.6rem}
+.q-opt{background:var(--card2);border:2px solid var(--border);border-radius:10px;padding:12px 16px;
+  text-align:left;color:var(--text);font-size:.9rem;font-weight:600;transition:all .2s;display:flex;align-items:center;gap:10px}
+.q-opt:hover:not(:disabled){border-color:var(--blue);background:rgba(79,195,247,.08)}
+.q-opt.correct{border-color:var(--green);background:rgba(105,240,174,.12);color:var(--green)}
+.q-opt.wrong{border-color:var(--red);background:rgba(255,82,82,.1);color:var(--red)}
+.q-opt:disabled{cursor:not-allowed}
+.opt-letter{width:26px;height:26px;border-radius:6px;background:var(--border);display:flex;align-items:center;
+  justify-content:center;font-family:'Space Mono',monospace;font-size:.75rem;font-weight:700;flex-shrink:0}
+.q-opt.correct .opt-letter{background:var(--green);color:#0a0e1a}
+.q-opt.wrong .opt-letter{background:var(--red);color:#fff}
+.q-feedback{border-radius:10px;padding:12px 16px;margin-top:.75rem;font-size:.875rem;line-height:1.5;font-weight:600}
+.q-feedback.ok{background:rgba(105,240,174,.1);border:1px solid rgba(105,240,174,.25);color:var(--green)}
+.q-feedback.err{background:rgba(255,82,82,.1);border:1px solid rgba(255,82,82,.25);color:var(--red)}
+.btn-next{margin-top:.75rem;background:linear-gradient(135deg,#64ffda,#4fc3f7);color:#0a0e1a;border:none;
+  border-radius:10px;padding:11px 28px;font-size:.95rem;font-weight:800;transition:transform .2s}
+.btn-next:hover{transform:translateY(-2px)}
+
+/* ── FILL-IN ── */
+.fill-wrap{display:flex;gap:.5rem;margin-top:.75rem}
+.fill-input{flex:1;background:var(--card2);border:2px solid var(--border);border-radius:10px;
+  padding:12px 16px;color:var(--text);font-size:.95rem;font-family:'Nunito',sans-serif;font-weight:600;outline:none;
+  transition:border-color .2s}
+.fill-input:focus{border-color:var(--accent)}
+.fill-input.correct{border-color:var(--green);background:rgba(105,240,174,.08)}
+.fill-input.wrong{border-color:var(--red);background:rgba(255,82,82,.08)}
+.fill-btn{background:var(--accent);color:#0a0e1a;border:none;border-radius:10px;padding:12px 20px;font-weight:800;font-size:.9rem}
+
+/* ── DRAG/DROP TIMELINE ── */
+.timeline-wrap{margin-top:.75rem}
+.timeline-slots{display:flex;flex-direction:column;gap:.5rem;margin-bottom:.75rem}
+.t-slot{background:var(--card2);border:2px dashed var(--border);border-radius:10px;padding:10px 14px;
+  min-height:48px;display:flex;align-items:center;gap:10px;transition:border-color .2s}
+.t-slot.over{border-color:var(--accent);background:rgba(100,255,218,.06)}
+.t-slot.placed{border-style:solid;border-color:var(--green);background:rgba(105,240,174,.06)}
+.t-slot.wrong-slot{border-color:var(--red);background:rgba(255,82,82,.06)}
+.slot-year{font-family:'Space Mono',monospace;font-size:.8rem;color:var(--accent);min-width:40px;font-weight:700}
+.slot-content{flex:1;font-size:.85rem;color:var(--text2)}
+.drag-items{display:flex;flex-wrap:wrap;gap:.5rem;padding:.75rem;background:var(--card2);border-radius:10px}
+.drag-item{background:var(--border);border-radius:8px;padding:8px 12px;font-size:.8rem;font-weight:700;
+  cursor:grab;user-select:none;transition:transform .15s,opacity .2s}
+.drag-item:active{cursor:grabbing;transform:scale(.97)}
+.drag-item.dragging{opacity:.4}
+.drag-item.used{opacity:.3;pointer-events:none}
+
+/* ── MAP QUIZ ── */
+.mapq-wrap{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:.75rem}
+.mapq-country{background:var(--card2);border:2px solid var(--border);border-radius:10px;
+  padding:.75rem 1rem;font-size:.9rem;font-weight:700;transition:all .2s}
+.mapq-country:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+.mapq-country.correct{border-color:var(--green);color:var(--green);background:rgba(105,240,174,.1)}
+.mapq-country.wrong{border-color:var(--red);color:var(--red);background:rgba(255,82,82,.1)}
+
+/* ── RESULT SCREEN ── */
+.result-icon{font-size:5rem;animation:bounce .6s ease;margin-bottom:1rem}
+@keyframes bounce{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.result-title{font-size:2rem;font-weight:900;margin-bottom:.5rem}
+.result-score{font-size:3rem;font-weight:900;font-family:'Space Mono',monospace;color:var(--accent);margin:.5rem 0}
+.result-stars{font-size:2rem;margin:.5rem 0}
+.cert{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem;
+  max-width:440px;margin:1.5rem auto;position:relative}
+.cert::before{content:'';position:absolute;inset:0;border-radius:14px;padding:1px;
+  background:linear-gradient(135deg,#64ffda,#4fc3f7,#ce93d8);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude}
+.cert-lbl{font-size:.7rem;letter-spacing:.15em;color:var(--text2);font-family:'Space Mono',monospace;margin-bottom:.4rem}
+.cert-name{font-size:1.6rem;font-weight:900;margin-bottom:.3rem}
+.cert-line{width:50px;height:2px;background:linear-gradient(90deg,#64ffda,#ce93d8);margin:.5rem auto}
+.cert-desc{font-size:.85rem;color:var(--text2);line-height:1.6}
+
+/* ── PHASE COMPLETE ── */
+.phase-complete{text-align:center;max-width:500px}
+.phase-complete h2{font-size:1.8rem;font-weight:900;margin-bottom:.5rem}
+.phase-xp{font-size:2.5rem;font-weight:900;color:var(--accent);font-family:'Space Mono',monospace;margin:.5rem 0}
+.btn-row{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;margin-top:1.25rem}
+.btn-p{background:linear-gradient(135deg,#64ffda,#4fc3f7);color:#0a0e1a;border:none;border-radius:10px;
+  padding:12px 28px;font-size:.95rem;font-weight:800;transition:transform .2s}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-s{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:10px;
+  padding:12px 20px;font-size:.9rem;font-weight:700;transition:border-color .2s,color .2s}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:10px 18px;font-size:.875rem;font-weight:700;z-index:999;
+  transform:translateY(80px);opacity:0;transition:all .35s;pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ── SOUND BTN ── */
+#sound-btn{position:fixed;top:1rem;right:1rem;z-index:999;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:6px 10px;font-size:1.1rem;color:var(--text);transition:border-color .2s}
+#sound-btn:hover{border-color:var(--accent)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:500px){
+  .phase-cards{flex-direction:column;align-items:center}
+  .q-card{padding:1rem}
+  .mapq-wrap{gap:.5rem}
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<button id="sound-btn" onclick="toggleSound()" title="Som">🔊</button>
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════════
+     INTRO
+══════════════════════════════════════════════ -->
+<section id="s-intro" class="active">
+  <div class="intro-logo">🌎</div>
+  <h1 class="intro-title">Ciência & Tecnologia<br>na América</h1>
+  <p class="intro-sub">8º Ano · Geografia · EF08GE13<br>Explore os polos científicos, responda desafios e suba de nível!</p>
+
+  <div class="score-bar">
+    <div class="score-pill">⭐ <span id="xp-intro">0</span> XP</div>
+    <div class="score-pill">🏆 <span id="rank-intro">Explorador</span></div>
+    <div class="score-pill">✅ <span id="done-intro">0/15</span> questões</div>
+  </div>
+
+  <div class="phase-cards">
+    <div class="phase-card easy" onclick="startPhase('easy')">
+      <div class="ph-icon">🌱</div>
+      <div class="ph-name">Fácil</div>
+      <div class="ph-xp">5 questões · +10 XP cada</div>
+    </div>
+    <div class="phase-card mid" onclick="startPhase('mid')">
+      <div class="ph-icon">⚡</div>
+      <div class="ph-name">Intermediário</div>
+      <div class="ph-xp">5 questões · +20 XP cada</div>
+    </div>
+    <div class="phase-card hard" onclick="startPhase('hard')">
+      <div class="ph-icon">🔥</div>
+      <div class="ph-name">Difícil</div>
+      <div class="ph-xp">5 questões · +30 XP cada</div>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startPhase('easy')">🚀 Começar Aventura</button>
+  <p style="margin-top:1rem;font-size:.8rem;color:var(--text2)">
+    Ou explore o <a href="#" onclick="showMap();return false" style="color:var(--accent)">Mapa Interativo das Américas</a>
+  </p>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     MAPA
+══════════════════════════════════════════════ -->
+<section id="s-map">
+  <div class="map-header">
+    <h2>🗺️ Polos Científicos das Américas</h2>
+    <p>Clique em cada marcador para saber mais sobre o polo científico e tecnológico do país</p>
+  </div>
+  <div class="map-wrap">
+    <!-- SVG simplificado das Américas -->
+    <svg id="america-map" viewBox="0 0 500 750" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#0d1b2a"/>
+          <stop offset="100%" stop-color="#1a2a4a"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="500" height="750" fill="url(#ocean)"/>
+      <!-- América do Norte -->
+      <path d="M60,30 L200,25 L240,40 L260,55 L265,90 L250,110 L245,135 L230,155 L215,170 L200,190 L185,200 L175,215 L160,225 L145,230 L130,225 L115,215 L95,205 L75,195 L55,180 L40,160 L30,140 L25,115 L28,85 L40,60 Z" fill="#1e3a5f" stroke="#2a5a8f" stroke-width="1.5"/>
+      <!-- Canadá destacado -->
+      <path d="M60,30 L200,25 L240,40 L255,65 L245,80 L220,75 L190,70 L160,68 L130,72 L100,75 L75,72 L55,65 L45,50 Z" fill="#1a3050" stroke="#2a5a8f" stroke-width="1"/>
+      <!-- EUA -->
+      <path d="M55,80 L220,75 L245,80 L250,110 L245,135 L230,155 L215,170 L195,180 L175,188 L155,192 L135,190 L115,185 L95,178 L75,165 L55,150 L42,130 L38,108 L45,88 Z" fill="#1e4070" stroke="#2a5a8f" stroke-width="1"/>
+      <!-- México -->
+      <path d="M115,190 L195,180 L215,170 L225,195 L215,215 L200,230 L180,240 L160,245 L140,240 L125,228 L115,215 L110,200 Z" fill="#1e5050" stroke="#2a7a7a" stroke-width="1"/>
+      <!-- América Central (simplificada) -->
+      <path d="M160,245 L200,235 L215,248 L208,265 L195,275 L178,278 L163,272 L155,260 Z" fill="#1a4a4a" stroke="#2a7a7a" stroke-width="1"/>
+      <!-- Colômbia -->
+      <path d="M163,278 L210,268 L225,280 L230,300 L220,315 L200,320 L182,318 L165,308 L158,292 Z" fill="#2a5030" stroke="#3a7040" stroke-width="1"/>
+      <!-- Venezuela -->
+      <path d="M210,270 L260,265 L278,278 L275,295 L255,310 L230,308 L215,300 L220,285 Z" fill="#2a4a28" stroke="#3a7040" stroke-width="1"/>
+      <!-- Brasil -->
+      <path d="M230,300 L300,290 L340,295 L360,315 L365,345 L360,375 L345,400 L320,420 L295,430 L268,435 L245,428 L225,415 L215,395 L218,370 L225,345 L225,320 Z" fill="#1a6030" stroke="#2a8040" stroke-width="1.5"/>
+      <!-- Peru/Equador -->
+      <path d="M163,310 L215,300 L225,320 L225,355 L215,375 L198,385 L178,380 L162,365 L155,345 L158,325 Z" fill="#2a5828" stroke="#3a7040" stroke-width="1"/>
+      <!-- Bolívia -->
+      <path d="M215,355 L255,350 L270,368 L268,390 L250,405 L228,408 L215,395 L213,378 Z" fill="#2a5028" stroke="#3a7040" stroke-width="1"/>
+      <!-- Argentina/Chile -->
+      <path d="M218,410 L295,430 L320,425 L325,455 L318,490 L305,525 L285,555 L262,580 L240,590 L225,578 L218,555 L215,520 L215,485 L216,455 Z" fill="#1a4828" stroke="#2a6838" stroke-width="1"/>
+      <!-- Chile (faixa) -->
+      <path d="M218,410 L228,408 L228,580 L218,578 Z" fill="#1a4020" stroke="#2a6030" stroke-width="1"/>
+
+      <!-- Grade de meridianos/paralelos sutil -->
+      <line x1="0" y1="200" x2="500" y2="200" stroke="#ffffff08" stroke-width="1" stroke-dasharray="4,6"/>
+      <line x1="0" y1="350" x2="500" y2="350" stroke="#ffffff08" stroke-width="1" stroke-dasharray="4,6"/>
+      <line x1="0" y1="500" x2="500" y2="500" stroke="#ffffff08" stroke-width="1" stroke-dasharray="4,6"/>
+      <line x1="150" y1="0" x2="150" y2="750" stroke="#ffffff08" stroke-width="1" stroke-dasharray="4,6"/>
+      <line x1="300" y1="0" x2="300" y2="750" stroke="#ffffff08" stroke-width="1" stroke-dasharray="4,6"/>
+
+      <!-- Labels países -->
+      <text x="140" y="115" font-size="9" fill="#7aa7d4" font-family="Nunito" text-anchor="middle" font-weight="700">EUA</text>
+      <text x="135" y="45" font-size="8" fill="#5a8aad" font-family="Nunito" text-anchor="middle">CANADÁ</text>
+      <text x="165" y="212" font-size="8" fill="#5aad8a" font-family="Nunito" text-anchor="middle">MÉXICO</text>
+      <text x="288" y="368" font-size="11" fill="#5ad47a" font-family="Nunito" text-anchor="middle" font-weight="800">BRASIL</text>
+      <text x="185" y="350" font-size="7.5" fill="#5aad8a" font-family="Nunito" text-anchor="middle">PERU</text>
+      <text x="243" y="382" font-size="7" fill="#5aad8a" font-family="Nunito" text-anchor="middle">BOL.</text>
+      <text x="265" y="290" font-size="7.5" fill="#5aad8a" font-family="Nunito" text-anchor="middle">VEN.</text>
+      <text x="197" y="303" font-size="7.5" fill="#5aad8a" font-family="Nunito" text-anchor="middle">COL.</text>
+      <text x="268" y="490" font-size="8" fill="#5aad8a" font-family="Nunito" text-anchor="middle">ARG.</text>
+      <text x="215" y="490" font-size="7" fill="#5aad8a" font-family="Nunito" text-anchor="middle">CHL</text>
+
+      <!-- Equador e Trópico -->
+      <text x="8" y="336" font-size="7" fill="#ffffff30" font-family="Nunito">Eq.</text>
+      <text x="4" y="200" font-size="7" fill="#ffffff30" font-family="Nunito">T.C.</text>
+    </svg>
+
+    <!-- PINS sobrepostos ao SVG com position:absolute relativo ao .map-wrap -->
+    <!-- Posições em % do container -->
+  </div>
+
+  <div id="map-pins-layer" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></div>
+
+  <div class="map-legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#4fc3f7"></div> Polo de TI</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#69f0ae"></div> Polo Agrícola</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#ce93d8"></div> Polo Biotec</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#ffd54f"></div> Polo Comunicação</div>
+  </div>
+  <div class="btn-row" style="margin-top:1rem">
+    <button class="btn-s" onclick="showIntro()">← Voltar</button>
+    <button class="btn-p" onclick="startPhase('easy')">🚀 Jogar</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     QUESTÃO
+══════════════════════════════════════════════ -->
+<section id="s-question">
+  <div class="phase-hdr" id="phase-hdr">
+    <button class="back-btn" onclick="showIntro()">← Sair</button>
+    <div class="phase-title-bar">
+      <h3 id="hdr-phase">Fase Fácil</h3>
+      <p id="hdr-sub">Ciência e Tecnologia na América</p>
+    </div>
+    <div class="phase-prog">
+      <span id="hdr-q">1/5</span>
+      <div class="prog-track"><div class="prog-done" id="prog-done" style="width:0%"></div></div>
+      <span id="hdr-xp" style="color:var(--accent)">0 XP</span>
+    </div>
+  </div>
+  <div id="q-area"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FASE COMPLETA
+══════════════════════════════════════════════ -->
+<section id="s-phase-done">
+  <div class="phase-complete" id="phase-done-content"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     RESULTADO FINAL
+══════════════════════════════════════════════ -->
+<section id="s-result">
+  <div class="result-icon" id="res-icon">🏆</div>
+  <h1 class="result-title" id="res-title">Incrível!</h1>
+  <div class="result-score" id="res-score">0 XP</div>
+  <div class="result-stars" id="res-stars">⭐⭐⭐</div>
+  <div class="cert">
+    <div class="cert-lbl">CERTIFICADO DE CONCLUSÃO</div>
+    <div style="font-size:2rem;margin:.4rem 0">🎓</div>
+    <div class="cert-name">Ciência & Tecnologia<br>nas Américas</div>
+    <div class="cert-line"></div>
+    <div class="cert-desc">Completou todos os desafios sobre o desenvolvimento científico e tecnológico no continente americano com excelência.</div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-p" onclick="resetGame()">🔄 Jogar Novamente</button>
+    <button class="btn-s" onclick="showMap()">🗺️ Ver Mapa</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     POP-UP DO MAPA
+══════════════════════════════════════════════ -->
+<div id="map-popup" class="hidden" style="position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);padding:1rem">
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:440px;width:100%;padding:1.5rem;position:relative">
+    <button onclick="document.getElementById('map-popup').classList.add('hidden')"
+      style="position:absolute;top:.75rem;right:.75rem;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:4px 10px;font-size:.85rem;font-weight:700">✕</button>
+    <div style="font-size:2.5rem;margin-bottom:.5rem" id="popup-icon">🇧🇷</div>
+    <h3 id="popup-title" style="font-size:1.2rem;font-weight:900;margin-bottom:.3rem"></h3>
+    <div id="popup-badge" style="display:inline-block;font-size:.75rem;font-family:'Space Mono',monospace;padding:3px 10px;border-radius:12px;margin-bottom:.75rem"></div>
+    <p id="popup-desc" style="font-size:.875rem;color:var(--text2);line-height:1.6;margin-bottom:1rem"></p>
+    <img id="popup-img" src="" alt="" style="width:100%;border-radius:10px;max-height:160px;object-fit:cover" onerror="this.style.display='none'">
+    <p id="popup-credit" style="font-size:.7rem;color:var(--text2);margin-top:4px;text-align:right"></p>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIGURAÇÕES
+// ══════════════════════════════════════════════
+var soundOn = true;
+var G = { xp:0, phase:'easy', qIdx:0, sessionXp:0, answeredPhases:[] };
+
+function load(){try{var s=localStorage.getItem('ct_america');if(s){var p=JSON.parse(s);G.xp=p.xp||0;G.answeredPhases=p.answeredPhases||[];}}catch(e){}}
+function save(){try{localStorage.setItem('ct_america',JSON.stringify({xp:G.xp,answeredPhases:G.answeredPhases}));}catch(e){}}
+
+// ══════════════════════════════════════════════
+//  SOM (Web Audio API)
+// ══════════════════════════════════════════════
+var ctx;
+function getCtx(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();return ctx;}
+function playTone(freq,dur,type,vol){
+  if(!soundOn)return;
+  try{
+    var c=getCtx(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.type=type||'sine';o.frequency.setValueAtTime(freq,c.currentTime);
+    g.gain.setValueAtTime(vol||.15,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+dur);
+    o.start(c.currentTime);o.stop(c.currentTime+dur);
+  }catch(e){}
+}
+function sfxCorrect(){playTone(523,.12,'sine',.2);setTimeout(()=>playTone(659,.12,'sine',.2),120);setTimeout(()=>playTone(784,.25,'sine',.2),240);}
+function sfxWrong(){playTone(220,.15,'sawtooth',.12);setTimeout(()=>playTone(180,.3,'sawtooth',.1),150);}
+function sfxClick(){playTone(440,.07,'sine',.08);}
+function sfxPhase(){[0,120,240,360].forEach((d,i)=>{setTimeout(()=>playTone([523,659,784,1047][i],.18,'sine',.15),d)});}
+function toggleSound(){soundOn=!soundOn;document.getElementById('sound-btn').textContent=soundOn?'🔊':'🔇';}
+
+// ══════════════════════════════════════════════
+//  ESTRELAS
+// ══════════════════════════════════════════════
+(function(){
+  var s=document.getElementById('stars');
+  for(var i=0;i<80;i++){
+    var d=document.createElement('div');d.className='star';
+    var sz=Math.random()*2.5+1;
+    d.style.cssText='width:'+sz+'px;height:'+sz+'px;top:'+Math.random()*100+'%;left:'+Math.random()*100+'%;--d:'+(2+Math.random()*4)+'s;--delay:'+Math.random()*4+'s;';
+    s.appendChild(d);
+  }
+})();
+
+// ══════════════════════════════════════════════
+//  NAVEGAÇÃO
+// ══════════════════════════════════════════════
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function showIntro(){updateIntro();show('s-intro');}
+function showMap(){buildMap();show('s-map');}
+
+function updateIntro(){
+  document.getElementById('xp-intro').textContent=G.xp;
+  document.getElementById('done-intro').textContent=G.answeredPhases.length*5+'/15';
+  var ranks=['Explorador','Pesquisador','Cientista','Inovador','Gênio Digital'];
+  document.getElementById('rank-intro').textContent=ranks[Math.min(Math.floor(G.xp/100),4)];
+}
+
+// ══════════════════════════════════════════════
+//  BANCO DE QUESTÕES
+// ══════════════════════════════════════════════
+var QUESTIONS = {
+  easy:[
+    {
+      type:'mc',
+      text:'Qual tecnologia moderna substituiu grande parte do trabalho manual nas fazendas de café no Brasil?',
+      img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80',
+      imgCredit:'© Unsplash — Plantação moderna',
+      opts:['Carroças puxadas por cavalos','Máquinas colheitadeiras e drones','Barcos a vapor','Lamparina de querosene'],
+      correct:1,
+      feedback:'Correto! Drones e máquinas colheitadeiras revolucionaram a agricultura, aumentando a produtividade e reduzindo o esforço físico dos trabalhadores.',
+      level:'easy', xp:10
+    },
+    {
+      type:'mc',
+      text:'Qual profissão surgiu na agricultura com o avanço da biotecnologia?',
+      img:'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80',
+      imgCredit:'© Unsplash — Laboratório de biotecnologia',
+      opts:['Professor de História','Engenheiro agrônomo','Publicitário','Advogado penalista'],
+      correct:1,
+      feedback:'O engenheiro agrônomo usa biotecnologia para otimizar plantio, colheita e combater pragas de forma mais eficiente e sustentável.',
+      level:'easy', xp:10
+    },
+    {
+      type:'mapq',
+      text:'Qual destes países é o maior polo de agronegócio tecnológico das Américas, usando drones e sensores para monitorar lavouras?',
+      img:'https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=80',
+      imgCredit:'© Unsplash — Agricultura de precisão',
+      opts:['Canadá','Argentina','Brasil','Bolívia'],
+      correct:2,
+      feedback:'O Brasil é um dos maiores produtores agrícolas do mundo, com uso intensivo de drones, sensores e sistemas de precisão no campo.',
+      level:'easy', xp:10
+    },
+    {
+      type:'mc',
+      text:'O que é a "inclusão digital"?',
+      img:'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80',
+      imgCredit:'© Unsplash — Acesso à tecnologia',
+      opts:['Vender computadores mais baratos','Garantir acesso igualitário à internet e às tecnologias digitais para todos','Proibir o uso de celulares nas escolas','Criar mais redes sociais'],
+      correct:1,
+      feedback:'Inclusão digital significa garantir que todas as pessoas — independente de onde vivem ou sua renda — possam acessar e usar as tecnologias digitais.',
+      level:'easy', xp:10
+    },
+    {
+      type:'fill',
+      text:'Complete: Os EUA são conhecidos como o país onde está localizado o __________, a maior concentração de empresas de tecnologia do mundo.',
+      img:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80',
+      imgCredit:'© Unsplash — Silicon Valley',
+      answer:'silicon valley',
+      alternatives:['vale do silício','silicon','vale silicio'],
+      feedback:'Silicon Valley (Vale do Silício), na Califórnia, é o maior polo de tecnologia do mundo — sede de Apple, Google, Meta e centenas de startups.',
+      level:'easy', xp:10
+    }
+  ],
+
+  mid:[
+    {
+      type:'mc',
+      text:'Como o avanço tecnológico contribuiu para a urbanização nas Américas?',
+      img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&q=80',
+      imgCredit:'© Unsplash — Cidade conectada',
+      opts:[
+        'Fez com que mais pessoas voltassem a trabalhar no campo',
+        'Criou novas profissões e oportunidades nas cidades, atraindo migrantes do campo',
+        'Reduziu completamente a desigualdade social',
+        'Eliminou a necessidade de escolas nas cidades'
+      ],
+      correct:1,
+      feedback:'A expansão da internet e de novas profissões tecnológicas nas cidades atrai pessoas do campo em busca de oportunidades, intensificando a urbanização.',
+      level:'mid', xp:20
+    },
+    {
+      type:'timeline',
+      text:'Organize esses marcos tecnológicos das Américas na ordem cronológica correta (do mais antigo para o mais recente):',
+      img:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80',
+      imgCredit:'© Unsplash — Evolução tecnológica',
+      items:['Computadores nas empresas','Chegada da internet no campo','Legalização dos transgênicos no Brasil','Apps de entrega'],
+      years:['1980','1995','2003','2020'],
+      feedback:'Linha do tempo: 1980 (computadores), 1995 (internet rural), 2003 (transgênicos), 2020 (apps de entrega) — cada um transformou o trabalho e a economia.',
+      level:'mid', xp:20
+    },
+    {
+      type:'mc',
+      text:'O que faz um "Especialista em Ética Digital"?',
+      img:'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600&q=80',
+      imgCredit:'© Unsplash — Ética e tecnologia',
+      opts:[
+        'Desenvolve jogos digitais para entretenimento',
+        'Lida com desafios de privacidade e uso responsável da tecnologia',
+        'Instala computadores em escolas',
+        'Cria sites de compras online'
+      ],
+      correct:1,
+      feedback:'O Especialista em Ética Digital garante que sistemas tecnológicos sejam usados de forma responsável, protegendo a privacidade e os direitos dos usuários.',
+      level:'mid', xp:20
+    },
+    {
+      type:'mapq',
+      text:'Qual país andino é pioneiro em usar biotecnologia para conservar a biodiversidade da Amazônia e desenvolver novos medicamentos?',
+      img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80',
+      imgCredit:'© Unsplash — Amazônia',
+      opts:['México','Colômbia','Canadá','Argentina'],
+      correct:1,
+      feedback:'A Colômbia tem programas avançados de biotecnologia voltados à conservação da biodiversidade amazônica e desenvolvimento de medicamentos a partir de plantas nativas.',
+      level:'mid', xp:20
+    },
+    {
+      type:'mc',
+      text:'Quais setores são MAIS afetados pela exclusão digital segundo o conteúdo estudado?',
+      img:'https://images.unsplash.com/photo-1547721064-da6cfb341d50?w=600&q=80',
+      imgCredit:'© Unsplash — Desigualdade social',
+      opts:[
+        'Centros empresariais e shoppings de luxo',
+        'Campo e periferias urbanas com menos infraestrutura',
+        'Universidades públicas das capitais',
+        'Bancos e multinacionais'
+      ],
+      correct:1,
+      feedback:'A exclusão digital é mais intensa no campo e nas periferias urbanas, onde falta infraestrutura de internet e acesso a equipamentos, limitando oportunidades de estudo e trabalho.',
+      level:'mid', xp:20
+    }
+  ],
+
+  hard:[
+    {
+      type:'mc',
+      text:'Um engenheiro de dados analisa que, em uma região rural da Argentina, 70% dos agricultores usam sensores e têm renda 3x maior que os 30% que não usam. Qual conclusão geográfica é mais adequada?',
+      img:'https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80',
+      imgCredit:'© Unsplash — Agricultura na Argentina',
+      opts:[
+        'A tecnologia não influencia a renda no campo',
+        'A difusão desigual da tecnologia aprofunda desigualdades econômicas intrarregionais',
+        'Todos os agricultores devem abandonar o campo e migrar para as cidades',
+        'A Argentina deve proibir o uso de sensores no campo'
+      ],
+      correct:1,
+      feedback:'A difusão desigual da tecnologia gera disparidades econômicas — agricultores com acesso à tecnologia de precisão têm vantagem competitiva, aprofundando a desigualdade intrarregional.',
+      level:'hard', xp:30
+    },
+    {
+      type:'fill',
+      text:'A habilidade EF08GE13 pede que os alunos analisem as transformações tecnológicas na América e também na __________.',
+      img:'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80',
+      imgCredit:'© Unsplash — Continente Africano',
+      answer:'africa',
+      alternatives:['áfrica','continente africano','africa do sul'],
+      feedback:'A habilidade EF08GE13 compara o desenvolvimento tecnológico na América E na África, dois continentes com desafios e oportunidades similares de inclusão digital.',
+      level:'hard', xp:30
+    },
+    {
+      type:'mc',
+      text:'Os trabalhadores de aplicativos de entrega (como motoboys e ciclistas) são citados no material como exemplo de qual fenômeno social?',
+      img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+      imgCredit:'© Unsplash — Trabalhador por aplicativo',
+      opts:[
+        'Melhora das condições trabalhistas graças à tecnologia',
+        'Precarização do trabalho: renda sem direitos trabalhistas garantidos',
+        'Surgimento de novas elites econômicas',
+        'Redução da pobreza urbana pela renda extra'
+      ],
+      correct:1,
+      feedback:'Os trabalhadores de app vivem sob precarização: trabalham sem carteira assinada, sem seguro de saúde, sem estabilidade — um dos desafios criados pela economia digital.',
+      level:'hard', xp:30
+    },
+    {
+      type:'mapq',
+      text:'Qual polo científico dos EUA, localizado no nordeste do país, concentra as maiores universidades de pesquisa do mundo (MIT, Harvard, Yale)?',
+      img:'https://images.unsplash.com/photo-1549924231-f129b911e442?w=600&q=80',
+      imgCredit:'© Unsplash — Campus universitário',
+      opts:['Silicon Valley (Califórnia)','Corredor Boston-Washington (Nordeste)','Texas Tech Hub (Texas)','Research Triangle (Carolina do Norte)'],
+      correct:1,
+      feedback:'O corredor Boston-Washington, também chamado de "BosWash", concentra MIT, Harvard, Yale, Princeton e Columbia — o maior polo de pesquisa científica do mundo.',
+      level:'hard', xp:30
+    },
+    {
+      type:'mc',
+      text:'Qual é a relação correta entre biotecnologia e urbanização descrita no material?',
+      img:'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80',
+      imgCredit:'© Unsplash — Laboratório urbano',
+      opts:[
+        'A biotecnologia apenas afeta o campo, sem impacto nas cidades',
+        'A biotecnologia cria centros de pesquisa urbanos, gerando empregos qualificados e consolidando cidades como polos de conhecimento',
+        'A biotecnologia substitui todas as profissões tradicionais sem criar novas',
+        'A biotecnologia é exclusividade de países desenvolvidos fora da América'
+      ],
+      correct:1,
+      feedback:'A biotecnologia atrai centros de pesquisa, empresas tecnológicas e serviços de saúde para as cidades, criando empregos qualificados e transformando áreas urbanas em polos de inovação.',
+      level:'hard', xp:30
+    }
+  ]
+};
+
+// ══════════════════════════════════════════════
+//  POLOS DO MAPA
+// ══════════════════════════════════════════════
+var POLES = [
+  {id:'usa-ti', name:'Silicon Valley', country:'EUA', icon:'🇺🇸', color:'#4fc3f7', type:'TI',
+   pct:{x:12,y:15}, // porcentagem dentro do SVG viewBox relativa ao container
+   desc:'O maior polo de tecnologia do mundo. Sede de Apple, Google, Meta, Netflix e milhares de startups. Gera mais de 3 trilhões de dólares em valor de mercado.',
+   img:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'usa-bio', name:'Boston BioHub', country:'EUA', icon:'🇺🇸', color:'#ce93d8', type:'Biotec',
+   pct:{x:30,y:13},
+   desc:'Boston concentra MIT, Harvard e mais de 1.000 empresas de biotecnologia. Referência mundial em pesquisa genética, vacinas e medicina de precisão.',
+   img:'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'canada', name:'Waterloo Tech', country:'Canadá', icon:'🇨🇦', color:'#4fc3f7', type:'TI',
+   pct:{x:28,y:8},
+   desc:'A cidade de Waterloo, no Canadá, é o "Silicon Valley canadense". Berço do BlackBerry e centro de IA com a Universidade de Waterloo e Shopify.',
+   img:'https://images.unsplash.com/photo-1517935706615-2717063c2225?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'brasil-agro', name:'Embrapa — Agro Digital', country:'Brasil', icon:'🇧🇷', color:'#69f0ae', type:'Agro',
+   pct:{x:55,y:52},
+   desc:'A Embrapa é o maior polo de pesquisa agropecuária das Américas. Desenvolveu tecnologias que transformaram o Cerrado num dos celeiros do mundo, usando IA, drones e biotecnologia.',
+   img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'brasil-ti', name:'Porto Digital — Recife', country:'Brasil', icon:'🇧🇷', color:'#4fc3f7', type:'TI',
+   pct:{x:65,y:45},
+   desc:'Porto Digital em Recife é o maior polo de TI e economia criativa do Brasil, com mais de 300 empresas e 11.000 profissionais de tecnologia.',
+   img:'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'argentina', name:'CONICET — Buenos Aires', country:'Argentina', icon:'🇦🇷', color:'#ce93d8', type:'Biotec',
+   pct:{x:40,y:72},
+   desc:'O CONICET é o principal órgão de pesquisa científica da Argentina. Buenos Aires tem um dos maiores polos de biotecnologia da América do Sul.',
+   img:'https://images.unsplash.com/photo-1560969184-10fe8719e047?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'mexico', name:'Jalisco Tech Hub', country:'México', icon:'🇲🇽', color:'#ffd54f', type:'Comunicação',
+   pct:{x:22,y:31},
+   desc:'Guadalajara, no estado de Jalisco, é o "Silicon Valley mexicano". Centro de desenvolvimento de software, telecomunicações e hardware para a América Latina.',
+   img:'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=400&q=80',
+   credit:'© Unsplash'},
+  {id:'colombia', name:'Ruta N — Medellín', country:'Colômbia', icon:'🇨🇴', color:'#69f0ae', type:'Agro',
+   pct:{x:30,y:41},
+   desc:'Medellín transformou-se num polo de inovação tecnológica e biotecnologia tropical. O programa Ruta N conecta startups, universidades e empresas em soluções para a biodiversidade.',
+   img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&q=80',
+   credit:'© Unsplash'}
+];
+
+function buildMap(){
+  var wrap = document.querySelector('.map-wrap');
+  // Limpa pins antigos
+  var old = document.getElementById('dynamic-pins');
+  if(old) old.remove();
+  var layer = document.createElement('div');
+  layer.id = 'dynamic-pins';
+  layer.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;';
+  wrap.style.position = 'relative';
+  wrap.appendChild(layer);
+
+  POLES.forEach(function(p){
+    var pin = document.createElement('div');
+    pin.className = 'map-pin';
+    pin.style.cssText = 'left:'+p.pct.x+'%;top:'+p.pct.y+'%;pointer-events:all;position:absolute;transform:translate(-50%,-100%);cursor:pointer;transition:transform .2s;';
+    pin.innerHTML =
+      '<div class="pin-dot" style="background:'+p.color+'">'+p.icon+'</div>'+
+      '<div class="pin-label">'+p.name+'</div>';
+    pin.onclick = function(){ showPopup(p); };
+    pin.onmouseenter = function(){ this.style.transform='translate(-50%,-100%) scale(1.25)'; };
+    pin.onmouseleave = function(){ this.style.transform='translate(-50%,-100%) scale(1)'; };
+    layer.appendChild(pin);
+  });
+}
+
+function showPopup(p){
+  sfxClick();
+  var colors = {TI:'rgba(79,195,247,.2)',Biotec:'rgba(206,147,216,.2)',Agro:'rgba(105,240,174,.2)',Comunicação:'rgba(255,213,79,.2)'};
+  var textColors = {TI:'#4fc3f7',Biotec:'#ce93d8',Agro:'#69f0ae',Comunicação:'#ffd54f'};
+  document.getElementById('popup-icon').textContent = p.icon;
+  document.getElementById('popup-title').textContent = p.name + ' — ' + p.country;
+  var badge = document.getElementById('popup-badge');
+  badge.textContent = 'Polo de ' + p.type;
+  badge.style.cssText = 'display:inline-block;font-size:.75rem;font-family:Space Mono,monospace;padding:3px 10px;border-radius:12px;margin-bottom:.75rem;background:'+colors[p.type]+';color:'+textColors[p.type]+';border:1px solid '+textColors[p.type]+'55';
+  document.getElementById('popup-desc').textContent = p.desc;
+  document.getElementById('popup-img').src = p.img;
+  document.getElementById('popup-img').style.display = 'block';
+  document.getElementById('popup-credit').textContent = p.credit;
+  document.getElementById('map-popup').classList.remove('hidden');
+}
+
+// ══════════════════════════════════════════════
+//  JOGO — FASES
+// ══════════════════════════════════════════════
+var phaseNames = {easy:'🌱 Fase Fácil', mid:'⚡ Fase Intermediária', hard:'🔥 Fase Difícil'};
+var phaseXP    = {easy:10, mid:20, hard:30};
+
+function startPhase(phase){
+  sfxClick();
+  if(G.answeredPhases.includes(phase)){
+    showToast('Você já completou essa fase! Escolha outra.','#ffd54f');
+    showIntro();
+    return;
+  }
+  G.phase = phase;
+  G.qIdx = 0;
+  G.sessionXp = 0;
+  updatePhaseHeader();
+  show('s-question');
+  renderQuestion();
+}
+
+function updatePhaseHeader(){
+  var q = QUESTIONS[G.phase];
+  document.getElementById('hdr-phase').textContent = phaseNames[G.phase];
+  document.getElementById('hdr-q').textContent = (G.qIdx+1)+'/'+q.length;
+  document.getElementById('hdr-xp').textContent = G.sessionXp+' XP';
+  var pct = G.qIdx/q.length*100;
+  document.getElementById('prog-done').style.width = pct+'%';
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[G.phase][G.qIdx];
+  var area = document.getElementById('q-area');
+  area.innerHTML = '';
+  updatePhaseHeader();
+
+  var card = document.createElement('div');
+  card.className = 'q-card';
+
+  var lvlLabels = {easy:'🌱 Fácil', mid:'⚡ Intermediário', hard:'🔥 Difícil'};
+  var header = '<span class="q-level '+G.phase+'">'+lvlLabels[G.phase]+'</span>';
+  header += '<div class="q-number">Questão '+(G.qIdx+1)+' de '+QUESTIONS[G.phase].length+'</div>';
+
+  if(q.img){
+    header += '<div class="q-img-wrap"><img src="'+q.img+'" alt="Imagem da questão" loading="lazy" onerror="this.parentElement.style.display=\'none\'"></div>';
+    if(q.imgCredit) header += '<div class="q-img-credit">'+q.imgCredit+'</div>';
+  }
+
+  header += '<div class="q-text">'+q.text+'</div>';
+  card.innerHTML = header;
+
+  if(q.type==='mc'||q.type==='mapq') renderMC(card, q);
+  else if(q.type==='fill') renderFill(card, q);
+  else if(q.type==='timeline') renderTimeline(card, q);
+
+  area.appendChild(card);
+}
+
+function renderMC(card, q){
+  var opts = document.createElement('div');
+  opts.className = 'q-options';
+  var letters = ['A','B','C','D'];
+  q.opts.forEach(function(opt, i){
+    var btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.innerHTML = '<span class="opt-letter">'+letters[i]+'</span> '+opt;
+    btn.onclick = function(){ checkMC(q, i, card); };
+    opts.appendChild(btn);
+  });
+  card.appendChild(opts);
+}
+
+function checkMC(q, chosen, card){
+  var btns = card.querySelectorAll('.q-opt');
+  btns.forEach(function(b){ b.disabled=true; });
+  var correct = chosen===q.correct;
+  btns[chosen].classList.add(correct?'correct':'wrong');
+  if(!correct) btns[q.correct].classList.add('correct');
+  if(correct){ sfxCorrect(); G.sessionXp+=q.xp; }
+  else sfxWrong();
+  showFeedback(card, q.feedback, correct);
+}
+
+function renderFill(card, q){
+  var wrap = document.createElement('div');
+  wrap.className = 'fill-wrap';
+  var inp = document.createElement('input');
+  inp.type='text'; inp.className='fill-input'; inp.placeholder='Digite sua resposta...';
+  var btn = document.createElement('button');
+  btn.className='fill-btn'; btn.textContent='Confirmar';
+  btn.onclick = function(){ checkFill(q, inp, card); };
+  inp.onkeydown = function(e){ if(e.key==='Enter') checkFill(q, inp, card); };
+  wrap.appendChild(inp); wrap.appendChild(btn);
+  card.appendChild(wrap);
+}
+
+function checkFill(q, inp, card){
+  if(inp.disabled) return;
+  var val = inp.value.trim().toLowerCase();
+  var ans = q.answer.toLowerCase();
+  var alts = q.alternatives||[];
+  var correct = val===ans || alts.includes(val);
+  inp.disabled=true;
+  inp.classList.add(correct?'correct':'wrong');
+  if(correct){ sfxCorrect(); G.sessionXp+=q.xp; }
+  else{ sfxWrong(); inp.value += '  ✗ Resposta: '+q.answer; }
+  showFeedback(card, q.feedback, correct);
+}
+
+function renderTimeline(card, q){
+  var wrap = document.createElement('div');
+  wrap.className = 'timeline-wrap';
+
+  var slots = document.createElement('div');
+  slots.className = 'timeline-slots';
+
+  q.years.forEach(function(yr, i){
+    var slot = document.createElement('div');
+    slot.className = 't-slot';
+    slot.dataset.idx = i;
+    slot.innerHTML = '<span class="slot-year">'+yr+'</span><span class="slot-content" id="slot-content-'+i+'">Arraste um evento aqui</span>';
+    slot.ondragover = function(e){ e.preventDefault(); this.classList.add('over'); };
+    slot.ondragleave = function(){ this.classList.remove('over'); };
+    slot.ondrop = function(e){
+      e.preventDefault();
+      this.classList.remove('over');
+      var draggedIdx = parseInt(e.dataTransfer.getData('text'));
+      var slotIdx = parseInt(this.dataset.idx);
+      var content = document.getElementById('slot-content-'+slotIdx);
+      content.textContent = q.items[draggedIdx];
+      content.style.color='var(--text)';
+      this.dataset.placed = draggedIdx;
+      document.getElementById('drag-item-'+draggedIdx).classList.add('used');
+      this.classList.add('placed');
+      checkTimeline(q, slots, card);
+    };
+    slots.appendChild(slot);
+  });
+
+  var drag = document.createElement('div');
+  drag.className = 'drag-items';
+  drag.innerHTML = '<div style="width:100%;font-size:.75rem;color:var(--text2);margin-bottom:.25rem;font-weight:700">Arraste os eventos para os anos corretos:</div>';
+
+  // Embaralha a ordem de exibição
+  var order = q.items.map((_,i)=>i).sort(()=>Math.random()-.5);
+  order.forEach(function(i){
+    var item = document.createElement('div');
+    item.className='drag-item'; item.id='drag-item-'+i;
+    item.textContent=q.items[i]; item.draggable=true;
+    item.ondragstart=function(e){ e.dataTransfer.setData('text',i); this.classList.add('dragging'); };
+    item.ondragend=function(){ this.classList.remove('dragging'); };
+    drag.appendChild(item);
+  });
+
+  wrap.appendChild(slots);
+  wrap.appendChild(drag);
+  card.appendChild(wrap);
+}
+
+function checkTimeline(q, slots, card){
+  var all = slots.querySelectorAll('.t-slot[data-placed]');
+  if(all.length < q.years.length) return;
+  var allCorrect = true;
+  all.forEach(function(slot){
+    var placed = parseInt(slot.dataset.placed);
+    var idx = parseInt(slot.dataset.idx);
+    if(placed!==idx){ slot.classList.add('wrong-slot'); slot.classList.remove('placed'); allCorrect=false; }
+  });
+  if(allCorrect){ sfxCorrect(); G.sessionXp+=q.xp; }
+  else sfxWrong();
+  showFeedback(card, q.feedback, allCorrect);
+}
+
+function showFeedback(card, text, correct){
+  var fb = document.createElement('div');
+  fb.className = 'q-feedback '+(correct?'ok':'err');
+  fb.innerHTML = (correct?'✅ ':'❌ ')+text;
+  card.appendChild(fb);
+  var btn = document.createElement('button');
+  btn.className='btn-next';
+  btn.textContent = G.qIdx+1 >= QUESTIONS[G.phase].length ? '🏁 Finalizar Fase' : 'Próxima →';
+  btn.onclick = advanceQuestion;
+  card.appendChild(btn);
+  document.getElementById('hdr-xp').textContent = G.sessionXp+' XP';
+}
+
+function advanceQuestion(){
+  sfxClick();
+  G.qIdx++;
+  if(G.qIdx >= QUESTIONS[G.phase].length){
+    completePhase();
+  } else {
+    renderQuestion();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+function completePhase(){
+  sfxPhase();
+  G.xp += G.sessionXp;
+  G.answeredPhases.push(G.phase);
+  save();
+  show('s-phase-done');
+  var isLast = G.answeredPhases.length===3;
+  var cont = document.getElementById('phase-done-content');
+  var icons = {easy:'🌱', mid:'⚡', hard:'🔥'};
+  cont.innerHTML =
+    '<div style="font-size:4rem;animation:float 2s ease-in-out infinite">'+icons[G.phase]+'</div>'+
+    '<h2>'+(isLast?'Todas as Fases Concluídas!':'Fase Concluída!')+'</h2>'+
+    '<p style="color:var(--text2);margin:.5rem 0">'+phaseNames[G.phase]+'</p>'+
+    '<div class="phase-xp">+'+G.sessionXp+' XP</div>'+
+    '<p style="color:var(--text2);font-size:.875rem">Total acumulado: '+G.xp+' XP</p>'+
+    '<div class="btn-row" style="margin-top:1.25rem">'+
+    (isLast
+      ? '<button class="btn-p" onclick="showFinalResult()">🏆 Ver Certificado</button>'
+      : '<button class="btn-p" onclick="showIntro()">→ Próxima Fase</button>'
+    )+
+    '<button class="btn-s" onclick="showMap()">🗺️ Ver Mapa</button>'+
+    '</div>';
+}
+
+function showFinalResult(){
+  sfxPhase();
+  document.getElementById('res-score').textContent = G.xp+' XP';
+  var pct = G.xp/450;
+  var stars = pct>=.9?'⭐⭐⭐':pct>=.6?'⭐⭐':'⭐';
+  var title = pct>=.9?'Cientista Excepcional!':pct>=.6?'Pesquisador Avançado!':'Explorador Digital!';
+  document.getElementById('res-icon').textContent = pct>=.9?'🏆':pct>=.6?'🥈':'🥉';
+  document.getElementById('res-title').textContent = title;
+  document.getElementById('res-stars').textContent = stars;
+  show('s-result');
+}
+
+function resetGame(){
+  sfxClick();
+  G = { xp:0, phase:'easy', qIdx:0, sessionXp:0, answeredPhases:[] };
+  save();
+  updateIntro();
+  show('s-intro');
+}
+
+// ══════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════
+var toastTimer;
+function showToast(msg, color){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.color=color||'var(--text)';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+load();
+updateIntro();
+</script>
+</body>
+</html>
